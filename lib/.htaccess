@@ -1,0 +1,3 @@
+# Library files are include-only; never serve them directly.
+Require all denied
+Deny from all

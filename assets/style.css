@@ -1,0 +1,119 @@
+/* DraftBoard — plain, readable styling. No build step, no framework. */
+:root {
+  --ink: #1d2733;
+  --muted: #6b7684;
+  --line: #d8dee5;
+  --accent: #1f5fa6;
+  --accent-ink: #ffffff;
+  --danger: #b3261e;
+  --card-bg: #ffffff;
+  --col-bg: #f4f6f8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #eef1f4;
+}
+a { color: var(--accent); }
+button, .button {
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .button:hover { border-color: var(--accent); }
+button.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+button:disabled { opacity: 0.4; cursor: default; }
+input[type="text"], input[type="password"], textarea, select {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+}
+label { display: block; margin: 0.6rem 0; }
+.error { color: var(--danger); }
+.notice { background: #e6f4ea; border: 1px solid #a3d9b1; padding: 0.6rem 0.8rem; border-radius: 8px; }
+.hint, .muted { color: var(--muted); font-size: 0.9rem; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 1rem; background: var(--ink);
+}
+.topbar a { color: #fff; text-decoration: none; margin-left: 1rem; }
+.topbar .brand { font-weight: 700; margin-left: 0; }
+
+.auth-card {
+  max-width: 26rem; margin: 8vh auto; background: var(--card-bg);
+  padding: 1.5rem; border-radius: 12px; border: 1px solid var(--line);
+}
+.auth-card button { width: 100%; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.auth-card .divider { text-align: center; color: var(--muted); margin: 1rem 0 0.4rem; }
+.auth-card .google-btn { display: block; width: 100%; text-align: center; margin-top: 0.4rem; }
+
+.page { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+.board-page { max-width: none; }
+
+.board-list { list-style: none; padding: 0; }
+.board-list li {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline;
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.8rem 1rem; margin-bottom: 0.6rem;
+}
+.board-name { font-weight: 600; font-size: 1.05rem; }
+.board-tools { margin-left: auto; }
+
+.panel {
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 1rem; margin: 1rem 0;
+}
+
+.board-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.board-head h1 { margin: 0.2rem 0; font-size: 1.4rem; }
+.board-actions { margin-left: auto; display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; }
+.switcher { display: flex; gap: 0.4rem; align-items: center; margin: 0; }
+.switcher select { width: auto; }
+
+.columns {
+  display: flex; gap: 0.8rem; align-items: flex-start;
+  overflow-x: auto; padding: 0.8rem 0.2rem 1.2rem;
+  scroll-behavior: smooth;
+}
+.column {
+  flex: 0 0 min(20rem, 84vw);
+  background: var(--col-bg); border: 1px solid var(--line);
+  border-radius: 12px; padding: 0.6rem;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  max-height: calc(100vh - 12rem); overflow-y: auto;
+}
+.card {
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.7rem 0.8rem; cursor: pointer;
+}
+.card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(31, 95, 166, 0.25); }
+.card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.card-body { white-space: pre-wrap; font-size: 0.92rem; line-height: 1.45; }
+.card-meta { color: var(--accent); font-size: 0.85rem; margin-top: 0.4rem; }
+.card-tools { display: flex; gap: 0.35rem; margin-top: 0.55rem; flex-wrap: wrap; }
+.card-tools button { padding: 0.25rem 0.55rem; font-size: 0.85rem; }
+.card.editing { cursor: default; }
+.edit-body { margin: 0.5rem 0; }
+.add-card { border-style: dashed; color: var(--muted); }
+
+.snapshots { list-style: none; padding: 0; }
+.snapshots li {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.7rem 1rem; margin-bottom: 0.5rem;
+}
+.row-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; margin: 0.8rem 0; }
+.row-actions form { margin: 0; }

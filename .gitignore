@@ -1,0 +1,10 @@
+# Runtime data — never commit the database, the password config, or WAL files.
+/data/*.sqlite
+/data/*.sqlite-journal
+/data/*.sqlite-wal
+/data/*.sqlite-shm
+/data/config.php
+
+# Local test artifacts
+*.log
+.DS_Store

@@ -1,0 +1,4 @@
+# DraftBoard data directory: the SQLite database, the password config and
+# WAL files live here. Never serve any of it.
+Require all denied
+Deny from all
